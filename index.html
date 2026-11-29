@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Maquillage AR Hairstyle Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">LM</span>
+          <div>
+            <h1>Le Maquillage</h1>
+            <p>AR Hairstyle Studio</p>
+          </div>
+        </div>
+        <span id="status" role="status" aria-live="polite">Create your profile</span>
+      </header>
+
+      <section id="onboarding" class="onboarding-section" aria-labelledby="onboarding-title">
+        <div class="onboarding-heading">
+          <p class="eyebrow">YOUR PERSONAL STYLE PROFILE</p>
+          <h2 id="onboarding-title">Let’s find your look</h2>
+          <p>Answer a few quick questions to personalize your virtual hairstyle session.</p>
+        </div>
+        <div class="onboarding-flow">
+          <ol id="onboarding-progress" class="onboarding-progress" aria-label="Profile setup progress"></ol>
+          <section id="onboarding-step" class="onboarding-panel" aria-live="polite" aria-atomic="true"></section>
+        </div>
+      </section>
+
+      <div id="studio-app" hidden>
+      <section class="studio-layout" aria-label="Virtual hairstyle studio">
+        <div class="preview-column">
+          <section class="viewer" aria-label="Live camera preview">
+            <video id="webcam" autoplay playsinline muted></video>
+            <div id="three-container"></div>
+
+            <div id="message" class="message">
+              Press Start Camera to begin
+            </div>
+          </section>
+
+          <div class="viewer-actions">
+            <button id="start-camera" class="btn btn-primary" type="button">Start Camera</button>
+            <span>Choose a style below to switch the 3D model.</span>
+          </div>
+        </div>
+
+        <details class="adjustment-panel" open>
+          <summary>Fine-tune hairstyle positioning</summary>
+          <section class="controls" aria-label="Hairstyle adjustments">
+            <div class="control">
+              <label for="scale">Hair Size</label>
+              <input id="scale" type="range" min="0.2" max="3" step="0.05" value="1" />
+            </div>
+
+            <div class="control">
+              <label for="vertical">Vertical Position</label>
+              <input id="vertical" type="range" min="-2" max="2" step="0.05" value="0" />
+            </div>
+
+            <div class="control">
+              <label for="horizontal">Horizontal Position</label>
+              <input id="horizontal" type="range" min="-2" max="2" step="0.05" value="0" />
+            </div>
+
+            <div class="control">
+              <label for="depth">Depth (Front/Back)</label>
+              <input id="depth" type="range" min="-10" max="10" step="0.5" value="0" />
+            </div>
+
+            <div class="control">
+              <label for="rotation">Rotation</label>
+              <input id="rotation" type="range" min="-180" max="180" step="1" value="0" />
+            </div>
+
+            <div class="control control-status">
+              <label for="toggle-debug">Face Occlusion</label>
+              <button id="toggle-debug" class="btn btn-outline" type="button">Depth Mask Active</button>
+            </div>
+          </section>
+        </details>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">LE MAQUILLAGE COLLECTION</p>
+            <h2 id="catalog-title">Choose a Hairstyle</h2>
+            <p class="catalog-subtitle">Select a 3D hairstyle to try it on using the live camera.</p>
+          </div>
+          <span id="catalog-count" class="catalog-count"></span>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div id="catalog-views" class="catalog-view-switch" role="group" aria-label="Hairstyle viewing options">
+            <button class="filter-button active" type="button" data-view-mode="recommended" aria-pressed="true">Recommended for You</button>
+            <button class="filter-button" type="button" data-view-mode="all" aria-pressed="false">All Hairstyles</button>
+          </div>
+
+          <div class="catalog-attribute-filters" aria-label="Refine hairstyle results">
+            <label class="catalog-select-control" for="filter-face-shape">
+              <span>Face Shape</span>
+              <select id="filter-face-shape">
+                <option value="All">All face shapes</option>
+                <option value="Oval">Oval</option>
+                <option value="Round">Round</option>
+                <option value="Square">Square</option>
+                <option value="Heart">Heart</option>
+                <option value="Diamond">Diamond</option>
+                <option value="Oblong">Oblong / Rectangle</option>
+              </select>
+            </label>
+            <label class="catalog-select-control" for="filter-hair-length">
+              <span>Hair Length</span>
+              <select id="filter-hair-length">
+                <option value="All">All lengths</option>
+                <option value="Short">Short</option>
+                <option value="Long">Long</option>
+              </select>
+            </label>
+            <label class="catalog-select-control" for="filter-hair-texture">
+              <span>Hair Texture</span>
+              <select id="filter-hair-texture">
+                <option value="All">All textures</option>
+                <option value="Straight">Straight</option>
+                <option value="Wavy">Wavy</option>
+                <option value="Curly">Curly</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p id="catalog-recommendation-context" class="catalog-result-context" aria-live="polite"></p>
+
+        <section class="hair-color-panel" aria-labelledby="hair-color-title">
+          <div class="hair-color-heading">
+            <h3 id="hair-color-title">Hair Color</h3>
+            <span class="hair-color-current-label">Selected</span>
+            <span id="hair-color-selected-name" class="hair-color-selected-name" aria-live="polite">Natural Black</span>
+          </div>
+          <div id="hair-color-options" class="hair-color-options" role="group" aria-label="Choose a natural hair color"></div>
+        </section>
+
+        <div id="hair-catalog" class="hair-catalog" aria-live="polite"></div>
+      </section>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
